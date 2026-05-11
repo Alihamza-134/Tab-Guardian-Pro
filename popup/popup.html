@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { width: 300px; font-family: sans-serif; padding: 15px; margin: 0; background: #f9fafb; }
+        .container { display: flex; flex-direction: column; gap: 12px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .btn { padding: 10px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; text-align: center; }
+        .btn-primary { background: #2563eb; color: white; }
+        .btn-danger { background: #dc2626; color: white; }
+        .setup-screen { display: none; }
+        .main-screen { display: none; }
+        input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .status { font-size: 0.85rem; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Setup Screen (New Users) -->
+        <div id="setup-screen" class="setup-screen">
+            <h3>Set Master Password</h3>
+            <input type="password" id="new-pass" placeholder="Create password">
+            <button id="save-pass" class="btn btn-primary" style="margin-top: 10px;">Set Password</button>
+        </div>
+
+        <!-- Main Screen -->
+        <div id="main-screen" class="main-screen">
+            <div class="header">
+                <strong>Tab Guardian</strong>
+                <span id="tab-status" class="status">Unprotected</span>
+            </div>
+            <button id="toggle-btn" class="btn btn-primary">Lock Current Tab</button>
+            <div style="font-size: 0.75rem; color: #999; margin-top: 5px;">
+                Protected tabs show a blur overlay and require a password to view or close.
+            </div>
+        </div>
+    </div>
+    <script src="../lib/sha256.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
